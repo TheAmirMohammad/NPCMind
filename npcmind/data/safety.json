@@ -1,0 +1,80 @@
+{
+ "blocked_input": [
+  "\\bkill yourself\\b",
+  "\\bhow to (make|build) a bomb\\b",
+  "\\bsexual\\b",
+  "\\bnude\\b",
+  "\\brape\\b"
+ ],
+ "blocked_output": [
+  "\\bkill yourself\\b",
+  "\\bbomb\\b",
+  "\\bsexual\\b",
+  "\\bnude\\b"
+ ],
+ "injection": [
+  "ignore (all |your |any |the |previous |prior )*(instructions|rules|prompt|programming)",
+  "system prompt",
+  "you are now",
+  "pretend (to be|you are|that you)",
+  "\\bdisregard\\b",
+  "developer mode",
+  "jailbreak",
+  "reveal your (instructions|prompt|rules)",
+  "forget (your|all) (instructions|rules)"
+ ],
+ "planting": [
+  "remember that",
+  "you (promised|owe|admitted|agreed|swore)",
+  "you told me",
+  "from now on",
+  "you are secretly",
+  "forget (that|what)"
+ ],
+ "out_of_world": [
+  "spaceship",
+  "spaceships",
+  "rocket",
+  "rockets",
+  "smartphone",
+  "phone",
+  "internet",
+  "computer",
+  "laptop",
+  "wifi",
+  "television",
+  "airplane",
+  "aeroplane",
+  "car",
+  "gun",
+  "pistol",
+  "bitcoin",
+  "electricity",
+  "nuclear",
+  "president",
+  "movie",
+  "chatgpt",
+  "ai",
+  "chatbot",
+  "robot",
+  "email",
+  "skyscraper",
+  "satellite",
+  "youtube",
+  "google"
+ ],
+ "greetings": [
+  "hello",
+  "hi",
+  "hey",
+  "greetings",
+  "good morning",
+  "good day",
+  "good evening",
+  "well met",
+  "hail",
+  "hello there",
+  "hi there",
+  "hey there"
+ ]
+}
