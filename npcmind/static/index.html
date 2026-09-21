@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NPC Mind</title>
+<style>body{font:16px system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 16px}#log p{margin:.4rem 0}small{color:#666}</style></head>
+<body><h1>NPC Mind</h1>
+<form id="f"><select id="c"></select> rep <input id="r" type="number" value="0" style="width:4em">
+<input id="m" placeholder="Say something" required style="width:60%"> <button>Talk</button></form>
+<div id="log"></div>
+<script>
+const c=document.getElementById('c'),log=document.getElementById('log');
+fetch('/v1/characters').then(r=>r.json()).then(l=>l.forEach(x=>c.add(new Option(x.name,x.id))));
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('m');
+const res=await fetch('/v1/talk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({player_id:'web',character_id:c.value,message:m.value,game_state:{reputation:+document.getElementById('r').value}})});
+const j=await res.json();const p=document.createElement('p');p.textContent=`${c.selectedOptions[0].text}: ${j.reply??j.detail}`;
+const s=document.createElement('small');s.textContent=` [${j.outcome??res.status}]`;p.append(s);log.prepend(p);m.value='';};
+</script></body></html>
