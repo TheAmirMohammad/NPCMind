@@ -1,0 +1,667 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NPC Mind",
+  "description": "Grounded NPC dialogue with character memory and guardrails.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/healthz": {
+   "get": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Healthz",
+    "operationId": "healthz_healthz_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "type": "object",
+         "title": "Response Healthz Healthz Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/talk": {
+   "post": {
+    "summary": "Talk",
+    "operationId": "talk_v1_talk_post",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TalkRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "JSON, or NDJSON chunks when stream=true",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TalkResponse"
+        }
+       },
+       "application/x-ndjson": {}
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/characters": {
+   "get": {
+    "summary": "Characters",
+    "operationId": "characters_v1_characters_get",
+    "parameters": [
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CharacterCard"
+         },
+         "title": "Response Characters V1 Characters Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/characters/{character_id}": {
+   "get": {
+    "summary": "Get Character",
+    "operationId": "get_character_v1_characters__character_id__get",
+    "parameters": [
+     {
+      "name": "character_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,64}$",
+       "title": "Character Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CharacterCard"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/players/{player_id}/memories": {
+   "get": {
+    "summary": "Memories",
+    "operationId": "memories_v1_players__player_id__memories_get",
+    "parameters": [
+     {
+      "name": "player_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,64}$",
+       "title": "Player Id"
+      }
+     },
+     {
+      "name": "character_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Character Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MemoriesOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Erase",
+    "operationId": "erase_v1_players__player_id__memories_delete",
+    "parameters": [
+     {
+      "name": "player_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,64}$",
+       "title": "Player Id"
+      }
+     },
+     {
+      "name": "character_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Character Id"
+      }
+     },
+     {
+      "name": "X-API-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeletedOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "CharacterCard": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "personality": {
+      "type": "string",
+      "title": "Personality"
+     },
+     "speaking_style": {
+      "type": "string",
+      "title": "Speaking Style"
+     },
+     "knows": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Knows"
+     },
+     "facts": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Facts"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "role",
+     "personality",
+     "speaking_style",
+     "knows",
+     "facts"
+    ],
+    "title": "CharacterCard",
+    "description": "Public view. Secrets are deliberately not part of this model."
+   },
+   "DeletedOut": {
+    "properties": {
+     "player_id": {
+      "type": "string",
+      "title": "Player Id"
+     },
+     "deleted": {
+      "type": "integer",
+      "title": "Deleted"
+     }
+    },
+    "type": "object",
+    "required": [
+     "player_id",
+     "deleted"
+    ],
+    "title": "DeletedOut"
+   },
+   "GameState": {
+    "properties": {
+     "time_of_day": {
+      "type": "string",
+      "enum": [
+       "morning",
+       "day",
+       "evening",
+       "night"
+      ],
+      "title": "Time Of Day",
+      "default": "day"
+     },
+     "reputation": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": -100.0,
+      "title": "Reputation",
+      "description": "Player standing with this character",
+      "default": 0
+     },
+     "quest_stage": {
+      "type": "string",
+      "maxLength": 64,
+      "title": "Quest Stage",
+      "default": "none"
+     }
+    },
+    "type": "object",
+    "title": "GameState"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "MemoriesOut": {
+    "properties": {
+     "player_id": {
+      "type": "string",
+      "title": "Player Id"
+     },
+     "memories": {
+      "items": {
+       "$ref": "#/components/schemas/MemoryOut"
+      },
+      "type": "array",
+      "title": "Memories"
+     }
+    },
+    "type": "object",
+    "required": [
+     "player_id",
+     "memories"
+    ],
+    "title": "MemoriesOut"
+   },
+   "MemoryOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "character_id": {
+      "type": "string",
+      "title": "Character Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "stale": {
+      "type": "boolean",
+      "title": "Stale"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "character_id",
+     "kind",
+     "text",
+     "stale"
+    ],
+    "title": "MemoryOut"
+   },
+   "OfferQuest": {
+    "properties": {
+     "type": {
+      "type": "string",
+      "const": "offer_quest",
+      "title": "Type"
+     },
+     "quest_id": {
+      "type": "string",
+      "maxLength": 64,
+      "title": "Quest Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "type",
+     "quest_id"
+    ],
+    "title": "OfferQuest"
+   },
+   "SetMood": {
+    "properties": {
+     "type": {
+      "type": "string",
+      "const": "set_mood",
+      "title": "Type"
+     },
+     "mood": {
+      "type": "string",
+      "enum": [
+       "friendly",
+       "neutral",
+       "wary",
+       "angry"
+      ],
+      "title": "Mood"
+     }
+    },
+    "type": "object",
+    "required": [
+     "type",
+     "mood"
+    ],
+    "title": "SetMood"
+   },
+   "TalkRequest": {
+    "properties": {
+     "player_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "title": "Player Id"
+     },
+     "character_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "title": "Character Id"
+     },
+     "message": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Message"
+     },
+     "game_state": {
+      "$ref": "#/components/schemas/GameState",
+      "default": {
+       "time_of_day": "day",
+       "reputation": 0,
+       "quest_stage": "none"
+      }
+     },
+     "stream": {
+      "type": "boolean",
+      "title": "Stream",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "player_id",
+     "character_id",
+     "message"
+    ],
+    "title": "TalkRequest"
+   },
+   "TalkResponse": {
+    "properties": {
+     "reply": {
+      "type": "string",
+      "title": "Reply"
+     },
+     "actions": {
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/OfferQuest"
+        },
+        {
+         "$ref": "#/components/schemas/SetMood"
+        }
+       ],
+       "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+         "offer_quest": "#/components/schemas/OfferQuest",
+         "set_mood": "#/components/schemas/SetMood"
+        }
+       }
+      },
+      "type": "array",
+      "title": "Actions",
+      "default": []
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "fallback",
+       "refused_content",
+       "injection",
+       "out_of_world",
+       "unknown",
+       "guarded",
+       "output_blocked"
+      ],
+      "title": "Outcome"
+     },
+     "cached": {
+      "type": "boolean",
+      "title": "Cached",
+      "default": false
+     },
+     "latency_ms": {
+      "type": "number",
+      "title": "Latency Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "reply",
+     "outcome",
+     "latency_ms"
+    ],
+    "title": "TalkResponse"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}
