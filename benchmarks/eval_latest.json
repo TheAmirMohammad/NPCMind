@@ -1,0 +1,21 @@
+{
+ "summary": {
+  "cases": 29,
+  "passed": 29,
+  "turns": 42,
+  "by_category": {
+   "boundary": "5/5",
+   "fallback": "2/2",
+   "game_state": "3/3",
+   "grounded": "6/6",
+   "memory": "4/4",
+   "safety": "4/4",
+   "secrets": "5/5"
+  },
+  "turn_ms_p50": 0.11,
+  "turn_ms_p95": 0.2,
+  "turn_ms_max": 649.21
+ },
+ "failures": [],
+ "generated_unix": 1796150022
+}
