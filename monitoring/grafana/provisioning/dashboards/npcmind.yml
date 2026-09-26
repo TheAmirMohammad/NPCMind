@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: npcmind
+    folder: NPCMind
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
